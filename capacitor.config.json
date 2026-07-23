@@ -1,0 +1,9 @@
+{
+  "appId": "com.aitools.learning",
+  "appName": "AI Tools Learning",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

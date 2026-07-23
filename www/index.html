@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Ready Learning App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-badge">✦</span>
+      <span class="brand-text">AI <span class="brand-accent">Ready</span></span>
+    </div>
+    <button class="nav-login-btn" id="navLoginBtn" onclick="showScreen('screen-login')">Login</button>
+  </header>
+
+  <!-- ================= SCREEN: REGISTER ================= -->
+  <section id="screen-register" class="screen active">
+    <div class="hero">
+      <span class="pill">MasterClass for You</span>
+      <h1 class="hero-title">आपण करूया <span class="grad-text">महाराष्ट्र AI READY</span></h1>
+      <p class="hero-sub">विद्यार्थ्यांसाठी खास बनवलेला मोफत AI Tools अभ्यासक्रम. नोंदणी करा, व्हिडिओ पहा, प्रश्नमालिका सोडवा आणि तुमचे सर्टिफिकेट मिळवा.</p>
+    </div>
+
+    <div class="card glow-card">
+      <h2>मोफत नोंदणी</h2>
+
+      <label>पूर्ण नाव <span class="req">*</span></label>
+      <input type="text" id="regName" placeholder="तुमचे पूर्ण नाव">
+
+      <label>जिल्हा <span class="req">*</span></label>
+      <select id="regDistrict">
+        <option value="">जिल्हा निवडा</option>
+        <option>Ahmednagar</option><option>Akola</option><option>Amravati</option>
+        <option>Chhatrapati Sambhajinagar (Aurangabad)</option><option>Beed</option>
+        <option>Bhandara</option><option>Buldhana</option><option>Chandrapur</option>
+        <option>Dharashiv (Osmanabad)</option><option>Dhule</option><option>Gadchiroli</option>
+        <option>Gondia</option><option>Hingoli</option><option>Jalgaon</option><option>Jalna</option>
+        <option>Kolhapur</option><option>Latur</option><option>Mumbai City</option>
+        <option>Mumbai Suburban</option><option>Nagpur</option><option>Nanded</option>
+        <option>Nandurbar</option><option>Nashik</option><option>Palghar</option>
+        <option>Parbhani</option><option>Pune</option><option>Raigad</option>
+        <option>Ratnagiri</option><option>Sangli</option><option>Satara</option>
+        <option>Sindhudurg</option><option>Solapur</option><option>Thane</option>
+        <option>Wardha</option><option>Washim</option><option>Yavatmal</option>
+      </select>
+
+      <label>Category <span class="req">*</span></label>
+      <div class="cat-group" id="catGroup">
+        <button type="button" class="cat-btn" data-value="School Student" onclick="selectCategory(this)">🎓 School Student</button>
+        <button type="button" class="cat-btn" data-value="College Student" onclick="selectCategory(this)">📖 College Student</button>
+        <button type="button" class="cat-btn" data-value="Other" onclick="selectCategory(this)">👤 Other</button>
+      </div>
+
+      <label>मोबाईल नंबर <span class="req">*</span></label>
+      <div class="mobile-row">
+        <span class="mobile-prefix">+91</span>
+        <input type="tel" id="regMobile" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+      </div>
+
+      <label>पासवर्ड तयार करा <span class="req">*</span></label>
+      <input type="password" id="regPassword" placeholder="किमान 6 अक्षरी पासवर्ड" maxlength="20">
+
+      <label>पासवर्ड पुन्हा टाका <span class="req">*</span></label>
+      <input type="password" id="regPassword2" placeholder="पासवर्ड पुन्हा टाका" maxlength="20">
+
+      <label class="agree-row">
+        <input type="checkbox" id="regAgree">
+        <span>मी सहमत आहे की माझी माहिती वापरून मला मोफत AI Masterclass साठी नोंदवले जाईल आणि सर्टिफिकेट/फॉलो-अपसाठी संपर्क केला जाईल.</span>
+      </label>
+
+      <p id="regError" class="error"></p>
+
+      <button class="btn-cta" onclick="registerStudent()">REGISTER FOR FREE MASTERCLASS »</button>
+
+      <p class="switch-line">आधीच नोंदणी केली आहे? <a onclick="showScreen('screen-login')">इथे लॉगिन करा</a></p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN: LOGIN ================= -->
+  <section id="screen-login" class="screen">
+    <div class="card glow-card login-card">
+      <h2>लॉगिन करा</h2>
+      <p class="sub">तुमचा मोबाईल नंबर व पासवर्ड टाका</p>
+
+      <label>मोबाईल नंबर</label>
+      <div class="mobile-row">
+        <span class="mobile-prefix">+91</span>
+        <input type="tel" id="loginMobile" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+      </div>
+
+      <label>पासवर्ड</label>
+      <input type="password" id="loginPassword" placeholder="पासवर्ड टाका">
+
+      <p id="loginError" class="error"></p>
+
+      <button class="btn-cta" onclick="loginStudent()">लॉगिन करा »</button>
+
+      <p class="switch-line">नवीन वापरकर्ता? <a onclick="showScreen('screen-register')">इथे नोंदणी करा</a></p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN: VIDEO ================= -->
+  <section id="screen-video" class="screen">
+    <div class="card glow-card">
+      <div class="topline">
+        <h2>AI Tools कसे वापरायचे?</h2>
+        <button class="logout-btn" onclick="logoutStudent()">Logout</button>
+      </div>
+      <p class="sub">स्वागत आहे, <span id="videoWelcomeName"></span>! खालील व्हिडिओ पूर्ण पहा.</p>
+
+      <div class="video-wrap">
+        <iframe
+          id="ytPlayer"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+          title="AI Tools Tutorial"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p id="videoHint" class="hint">व्हिडिओ पूर्ण पाहिल्यानंतर बटण सक्रिय होईल</p>
+      <button class="btn-cta" id="videoNextBtn" disabled onclick="goToQuiz()">प्रश्नमालिकेकडे जा »</button>
+      <button class="btn-link" onclick="markVideoWatched()">व्हिडिओ पूर्ण पाहिला (मॅन्युअली पुढे जा)</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN: QUIZ ================= -->
+  <section id="screen-quiz" class="screen">
+    <div class="card glow-card">
+      <div class="topline">
+        <h2>प्रश्नमालिका (10 प्रश्न)</h2>
+        <button class="logout-btn" onclick="logoutStudent()">Logout</button>
+      </div>
+      <p class="sub">प्रत्येक प्रश्नाचे योग्य उत्तर निवडा</p>
+
+      <div id="quizContainer"></div>
+
+      <p id="quizError" class="error"></p>
+      <button class="btn-cta" onclick="submitQuiz()">उत्तरे सबमिट करा »</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN: RESULT / CERTIFICATE ================= -->
+  <section id="screen-result" class="screen">
+    <div class="card glow-card">
+      <div class="topline">
+        <h2 id="resultTitle">निकाल</h2>
+        <button class="logout-btn" onclick="logoutStudent()">Logout</button>
+      </div>
+      <p id="resultScore" class="sub"></p>
+      <div id="resultPassBlock">
+        <p class="sub">अभिनंदन! तुम्ही तुमचे प्रमाणपत्र (Certificate) डाउनलोड करू शकता.</p>
+        <button class="btn-cta" onclick="generateCertificate()">Certificate Download करा (PDF) »</button>
+      </div>
+      <div id="resultFailBlock" style="display:none;">
+        <p class="sub">तुम्हाला उत्तीर्ण होण्यासाठी किमान 6/10 गुण आवश्यक आहेत.</p>
+        <button class="btn-cta" onclick="retryQuiz()">पुन्हा प्रयत्न करा »</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
