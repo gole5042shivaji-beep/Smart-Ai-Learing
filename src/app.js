@@ -251,7 +251,7 @@ function startVideoUnlockTimer() {
   document.getElementById("videoHint").textContent = "व्हिडिओ पूर्ण पाहिल्यानंतर बटण सक्रिय होईल";
   // व्हिडिओ अंदाजे 40-45 मिनिटांचा आहे. खालील सेकंद तुमच्या प्रत्यक्ष व्हिडिओच्या
   // लांबीनुसार बदला (उदा. 42 मिनिटे = 42 * 60 = 2520 सेकंद).
-  const seconds = 2400; // = 40 मिनिटे
+  const seconds = 100; // व्हिडिओ 1:41 मिनिटांचा आहे
   videoUnlockTimer = setTimeout(() => {
     document.getElementById("videoNextBtn").disabled = false;
     document.getElementById("videoHint").textContent = "छान! आता तुम्ही पुढे जाऊ शकता.";
