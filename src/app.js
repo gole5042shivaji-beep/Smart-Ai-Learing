@@ -252,8 +252,8 @@ window.addEventListener("DOMContentLoaded", () => {
    ------------------------------------------------------------- */
 const videoPlaylist = [
   { id: "FngSB0Raiis", seconds: 100, title: "भाग 1" },
-  // { id: "दुसऱ्या_व्हिडिओचा_ID", seconds: 120, title: "भाग 2" },
-  // { id: "तिसऱ्या_व्हिडिओचा_ID", seconds: 95,  title: "भाग 3" },
+  { id: "दुRthn9xKsr2M", seconds: 17, title: "भाग 2" },
+  { id: "1ts0JS9H-1o", seconds: 373,  title: "भाग 3" },
   // { id: "चौथ्या_व्हिडिओचा_ID",  seconds: 110, title: "भाग 4" },
   // { id: "पाचव्या_व्हिडिओचा_ID", seconds: 130, title: "भाग 5" },
 ];
