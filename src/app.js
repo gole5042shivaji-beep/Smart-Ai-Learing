@@ -176,7 +176,7 @@ function registerStudent() {
   currentStudent = newStudent;
 
   document.getElementById("videoWelcomeName").textContent = name;
-  startVideoUnlockTimer();
+  startVideoPlaylist();
   showScreen("screen-video");
 }
 
@@ -220,7 +220,7 @@ function resumeAfterLogin() {
   } else if (currentStudent.videoWatched) {
     goToQuiz();
   } else {
-    startVideoUnlockTimer();
+    startVideoPlaylist();
     showScreen("screen-video");
   }
 }
@@ -241,27 +241,67 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ============================================================
-   5) VIDEO SCREEN
+   5) VIDEO SCREEN — एकापाठोपाठ एक (Playlist)
    ============================================================ */
+
+/* ---------- व्हिडिओ यादी — इथे तुमचे 4-5 (किंवा जास्त) YouTube
+   व्हिडिओ ID व त्यांची लांबी (सेकंदात) टाका. क्रमानेच चालतील. ----------
+   YouTube लिंकमधून ID कसा काढायचा:
+   https://www.youtube.com/watch?v=ABC12345678  →  ID = ABC12345678
+   https://www.youtube.com/shorts/ABC12345678   →  ID = ABC12345678
+   ------------------------------------------------------------- */
+const videoPlaylist = [
+  { id: "FngSB0Raiis", seconds: 100, title: "भाग 1" },
+  // { id: "दुसऱ्या_व्हिडिओचा_ID", seconds: 120, title: "भाग 2" },
+  // { id: "तिसऱ्या_व्हिडिओचा_ID", seconds: 95,  title: "भाग 3" },
+  // { id: "चौथ्या_व्हिडिओचा_ID",  seconds: 110, title: "भाग 4" },
+  // { id: "पाचव्या_व्हिडिओचा_ID", seconds: 130, title: "भाग 5" },
+];
+
+let currentVideoIndex = 0;
 let videoUnlockTimer = null;
 
-function startVideoUnlockTimer() {
-  clearTimeout(videoUnlockTimer);
+function loadVideo(index) {
+  const video = videoPlaylist[index];
+  const iframe = document.getElementById("ytPlayer");
+  // autoplay=1 & mute=1 ठेवल्याने मोबाईलवरही व्हिडिओ आपोआप सुरू होतो
+  iframe.src = `https://www.youtube.com/embed/${video.id}?enablejsapi=1&autoplay=1&mute=1`;
+
+  document.getElementById("videoProgress").textContent =
+    `व्हिडिओ ${index + 1} / ${videoPlaylist.length}${video.title ? " — " + video.title : ""}`;
+}
+
+function startVideoPlaylist() {
+  currentVideoIndex = 0;
   document.getElementById("videoNextBtn").disabled = true;
-  document.getElementById("videoHint").textContent = "व्हिडिओ पूर्ण पाहिल्यानंतर बटण सक्रिय होईल";
-  // व्हिडिओ अंदाजे 40-45 मिनिटांचा आहे. खालील सेकंद तुमच्या प्रत्यक्ष व्हिडिओच्या
-  // लांबीनुसार बदला (उदा. 42 मिनिटे = 42 * 60 = 2520 सेकंद).
-  const seconds = 100; // व्हिडिओ 1:41 मिनिटांचा आहे
+  loadVideo(currentVideoIndex);
+  runVideoTimer();
+}
+
+function runVideoTimer() {
+  clearTimeout(videoUnlockTimer);
+  const video = videoPlaylist[currentVideoIndex];
+  document.getElementById("videoHint").textContent =
+    `सध्या "${video.title || ('व्हिडिओ ' + (currentVideoIndex + 1))}" चालू आहे — पूर्ण झाल्यावर पुढचा आपोआप सुरू होईल.`;
+
   videoUnlockTimer = setTimeout(() => {
-    document.getElementById("videoNextBtn").disabled = false;
-    document.getElementById("videoHint").textContent = "छान! आता तुम्ही पुढे जाऊ शकता.";
-  }, seconds * 1000);
+    if (currentVideoIndex < videoPlaylist.length - 1) {
+      // पुढचा व्हिडिओ आपोआप सुरू करणे
+      currentVideoIndex++;
+      loadVideo(currentVideoIndex);
+      runVideoTimer();
+    } else {
+      // सर्व व्हिडिओ पूर्ण झाले
+      document.getElementById("videoNextBtn").disabled = false;
+      document.getElementById("videoHint").textContent = "छान! सर्व व्हिडिओ पूर्ण झाले, आता तुम्ही पुढे जाऊ शकता.";
+    }
+  }, video.seconds * 1000);
 }
 
 function markVideoWatched() {
   clearTimeout(videoUnlockTimer);
   document.getElementById("videoNextBtn").disabled = false;
-  document.getElementById("videoHint").textContent = "व्हिडिओ पूर्ण पाहिले असे नोंदवले गेले.";
+  document.getElementById("videoHint").textContent = "सर्व व्हिडिओ पूर्ण पाहिले असे नोंदवले गेले.";
 }
 
 function goToQuiz() {

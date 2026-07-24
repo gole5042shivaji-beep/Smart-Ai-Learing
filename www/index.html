@@ -112,12 +112,13 @@
         <h2>AI Tools कसे वापरायचे?</h2>
         <button class="logout-btn" onclick="logoutStudent()">Logout</button>
       </div>
-      <p class="sub">स्वागत आहे, <span id="videoWelcomeName"></span>! खालील व्हिडिओ पूर्ण पहा.</p>
+      <p class="sub">स्वागत आहे, <span id="videoWelcomeName"></span>! खालील सर्व व्हिडिओ क्रमाने पूर्ण पहा.</p>
+      <p id="videoProgress" class="video-progress"></p>
 
       <div class="video-wrap">
         <iframe
           id="ytPlayer"
-          src="https://www.youtube.com/embed/FngSB0Raiis?enablejsapi=1"
+          src=""
           title="AI Tools Tutorial"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -127,7 +128,7 @@
 
       <p id="videoHint" class="hint">व्हिडिओ पूर्ण पाहिल्यानंतर बटण सक्रिय होईल</p>
       <button class="btn-cta" id="videoNextBtn" disabled onclick="goToQuiz()">प्रश्नमालिकेकडे जा »</button>
-      <button class="btn-link" onclick="markVideoWatched()">व्हिडिओ पूर्ण पाहिला (मॅन्युअली पुढे जा)</button>
+      <button class="btn-link" onclick="markVideoWatched()">सर्व व्हिडिओ पूर्ण पाहिले (मॅन्युअली पुढे जा)</button>
     </div>
   </section>
 

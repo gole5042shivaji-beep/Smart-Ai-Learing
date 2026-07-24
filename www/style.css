@@ -221,6 +221,18 @@ input:focus, select:focus {
 .switch-line { text-align: center; font-size: 13px; color: #a7b0c7; margin-top: 18px; }
 .switch-line a { color: #ffb020; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
+.video-progress {
+  display: inline-block;
+  background: rgba(255,138,0,0.12);
+  border: 1px solid rgba(255,138,0,0.35);
+  color: #ffb020;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
 .video-wrap {
   position: relative;
   width: 100%;

@@ -1386,7 +1386,7 @@
     setSession(mobile);
     currentStudent = newStudent;
     document.getElementById("videoWelcomeName").textContent = name;
-    startVideoUnlockTimer();
+    startVideoPlaylist();
     showScreen("screen-video");
   }
   function loginStudent() {
@@ -1427,7 +1427,7 @@
     } else if (currentStudent.videoWatched) {
       goToQuiz();
     } else {
-      startVideoUnlockTimer();
+      startVideoPlaylist();
       showScreen("screen-video");
     }
   }
@@ -1444,21 +1444,46 @@
     }
     showScreen("screen-register");
   });
+  var videoPlaylist = [
+    { id: "FngSB0Raiis", seconds: 100, title: "\u092D\u093E\u0917 1" }
+    // { id: "दुसऱ्या_व्हिडिओचा_ID", seconds: 120, title: "भाग 2" },
+    // { id: "तिसऱ्या_व्हिडिओचा_ID", seconds: 95,  title: "भाग 3" },
+    // { id: "चौथ्या_व्हिडिओचा_ID",  seconds: 110, title: "भाग 4" },
+    // { id: "पाचव्या_व्हिडिओचा_ID", seconds: 130, title: "भाग 5" },
+  ];
+  var currentVideoIndex = 0;
   var videoUnlockTimer = null;
-  function startVideoUnlockTimer() {
-    clearTimeout(videoUnlockTimer);
+  function loadVideo(index) {
+    const video = videoPlaylist[index];
+    const iframe = document.getElementById("ytPlayer");
+    iframe.src = `https://www.youtube.com/embed/${video.id}?enablejsapi=1&autoplay=1&mute=1`;
+    document.getElementById("videoProgress").textContent = `\u0935\u094D\u0939\u093F\u0921\u093F\u0913 ${index + 1} / ${videoPlaylist.length}${video.title ? " \u2014 " + video.title : ""}`;
+  }
+  function startVideoPlaylist() {
+    currentVideoIndex = 0;
     document.getElementById("videoNextBtn").disabled = true;
-    document.getElementById("videoHint").textContent = "\u0935\u094D\u0939\u093F\u0921\u093F\u0913 \u092A\u0942\u0930\u094D\u0923 \u092A\u093E\u0939\u093F\u0932\u094D\u092F\u093E\u0928\u0902\u0924\u0930 \u092C\u091F\u0923 \u0938\u0915\u094D\u0930\u093F\u092F \u0939\u094B\u0908\u0932";
-    const seconds = 2400;
+    loadVideo(currentVideoIndex);
+    runVideoTimer();
+  }
+  function runVideoTimer() {
+    clearTimeout(videoUnlockTimer);
+    const video = videoPlaylist[currentVideoIndex];
+    document.getElementById("videoHint").textContent = `\u0938\u0927\u094D\u092F\u093E "${video.title || "\u0935\u094D\u0939\u093F\u0921\u093F\u0913 " + (currentVideoIndex + 1)}" \u091A\u093E\u0932\u0942 \u0906\u0939\u0947 \u2014 \u092A\u0942\u0930\u094D\u0923 \u091D\u093E\u0932\u094D\u092F\u093E\u0935\u0930 \u092A\u0941\u0922\u091A\u093E \u0906\u092A\u094B\u0906\u092A \u0938\u0941\u0930\u0942 \u0939\u094B\u0908\u0932.`;
     videoUnlockTimer = setTimeout(() => {
-      document.getElementById("videoNextBtn").disabled = false;
-      document.getElementById("videoHint").textContent = "\u091B\u093E\u0928! \u0906\u0924\u093E \u0924\u0941\u092E\u094D\u0939\u0940 \u092A\u0941\u0922\u0947 \u091C\u093E\u090A \u0936\u0915\u0924\u093E.";
-    }, seconds * 1e3);
+      if (currentVideoIndex < videoPlaylist.length - 1) {
+        currentVideoIndex++;
+        loadVideo(currentVideoIndex);
+        runVideoTimer();
+      } else {
+        document.getElementById("videoNextBtn").disabled = false;
+        document.getElementById("videoHint").textContent = "\u091B\u093E\u0928! \u0938\u0930\u094D\u0935 \u0935\u094D\u0939\u093F\u0921\u093F\u0913 \u092A\u0942\u0930\u094D\u0923 \u091D\u093E\u0932\u0947, \u0906\u0924\u093E \u0924\u0941\u092E\u094D\u0939\u0940 \u092A\u0941\u0922\u0947 \u091C\u093E\u090A \u0936\u0915\u0924\u093E.";
+      }
+    }, video.seconds * 1e3);
   }
   function markVideoWatched() {
     clearTimeout(videoUnlockTimer);
     document.getElementById("videoNextBtn").disabled = false;
-    document.getElementById("videoHint").textContent = "\u0935\u094D\u0939\u093F\u0921\u093F\u0913 \u092A\u0942\u0930\u094D\u0923 \u092A\u093E\u0939\u093F\u0932\u0947 \u0905\u0938\u0947 \u0928\u094B\u0902\u0926\u0935\u0932\u0947 \u0917\u0947\u0932\u0947.";
+    document.getElementById("videoHint").textContent = "\u0938\u0930\u094D\u0935 \u0935\u094D\u0939\u093F\u0921\u093F\u0913 \u092A\u0942\u0930\u094D\u0923 \u092A\u093E\u0939\u093F\u0932\u0947 \u0905\u0938\u0947 \u0928\u094B\u0902\u0926\u0935\u0932\u0947 \u0917\u0947\u0932\u0947.";
   }
   function goToQuiz() {
     updateCurrentStudent({ videoWatched: true });
